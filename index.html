@@ -451,7 +451,7 @@ footer a { font-size:11px; letter-spacing:.15em; color:rgba(247,243,236,.5); tex
   <div class="footer-logo">Space Corpse</div>
   <p class="footer-copy">&copy; 2026 Space Corpse &middot; space-corpse.com. In development. Nothing here is an offer or a guarantee.</p>
   <a href="#contact">Say hello &rarr;</a>
-  <button type="button" id="tminus" class="tminus" aria-live="polite" title="Mission control says: hold">T- <span class="tm-dig">--:--:--:--</span> <span class="tm-hold">HOLD</span></button>
+  <button type="button" id="tminus" class="tminus" aria-live="polite" title="Pilot mission target">T- <span class="tm-dig">--:--:--:--</span> <span class="tm-hold">HOLD</span></button>
 </footer>
 
 <script>
@@ -507,9 +507,14 @@ footer a { font-size:11px; letter-spacing:.15em; color:rgba(247,243,236,.5); tex
     });
   })();
 
-  /* easter egg: countdown on hold until a real date exists */
-  (function(){ var b=document.getElementById('tminus'); if(!b) return; var n=0, msgs=['Pilot mission date: not set yet.','Counting starts when we have a real date.','Say hello and we will tell you first.'];
-    b.addEventListener('click', function(){ b.innerHTML='T- <span class="tm-dig">--:--:--:--</span> <span class="tm-hold" style="animation:none">'+msgs[n%msgs.length]+'</span>'; n++; }); })();
+  /* easter egg: countdown to the pilot mission target */
+  (function(){ var b=document.getElementById('tminus'); if(!b) return; var T=new Date('2028-12-31T00:00:00-05:00').getTime(), n=0, note='';
+    var msgs=['Pilot mission target: December 31, 2028.','A target, not a promise. Launch dates belong to the launch provider.','Say hello and we will tell you first.'];
+    function p(x,l){ x=String(x); while(x.length<l) x='0'+x; return x; }
+    function tick(){ var d=T-Date.now(); if(d<0) d=0; var s=Math.floor(d/1000); var dd=Math.floor(s/86400), hh=Math.floor(s%86400/3600), mm=Math.floor(s%3600/60), ss=s%60;
+      b.innerHTML='T- <span class="tm-dig">'+p(dd,3)+':'+p(hh,2)+':'+p(mm,2)+':'+p(ss,2)+'</span> <span class="tm-hold" style="animation:none">'+(note||'Pilot mission target')+'</span>'; }
+    b.addEventListener('click', function(){ note=msgs[n%msgs.length]; n++; tick(); });
+    tick(); setInterval(tick,1000); })();
   /* reveal on scroll */
   var els=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
