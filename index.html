@@ -559,7 +559,7 @@ footer a { font-size:11px; letter-spacing:.15em; color:rgba(247,243,236,.5); tex
     if(cfg.interactive){
       cv.style.cursor='grab';
       cv.addEventListener('pointerdown', function(e){ dragging=true; gx0=e.clientX; gy0=e.clientY; vRot=0; cv.setPointerCapture(e.pointerId); cv.style.cursor='grabbing'; var h=document.getElementById('globe-hint'); if(h) h.classList.add('gone'); });
-      cv.addEventListener('pointermove', function(e){ if(!dragging) return; var dx=e.clientX-gx0, dy=e.clientY-gy0; gx0=e.clientX; gy0=e.clientY; rotY+=dx*0.006; vRot=dx*0.006*60; tiltT=Math.max(0.05,Math.min(1.1,tiltT+dy*0.004)); });
+      cv.addEventListener('pointermove', function(e){ if(!dragging) return; var dx=e.clientX-gx0, dy=e.clientY-gy0; gx0=e.clientX; gy0=e.clientY; rotY-=dx*0.006; vRot=-dx*0.006*60; tiltT=Math.max(0.05,Math.min(1.1,tiltT-dy*0.004)); });
       ['pointerup','pointercancel'].forEach(function(n){ cv.addEventListener(n,function(){ dragging=false; cv.style.cursor='grab'; }); });
       cv.addEventListener('dblclick', function(){ tiltT=.42; });
     }
@@ -676,7 +676,7 @@ footer a { font-size:11px; letter-spacing:.15em; color:rgba(247,243,236,.5); tex
     document.querySelectorAll('.cap-seg button').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-m')==='off'); }); idle=0; draw(); });
   /* drag to turn, with a little momentum */
   cv.addEventListener('pointerdown', function(e){ drag=true; lx=e.clientX; ly=e.clientY; vYaw=0; vRoll=0; idle=0; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', function(e){ if(!drag) return; var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; yaw+=dx*0.009; vYaw=dx*0.009*60; pitch=Math.max(-1.3,Math.min(1.3,pitch+dy*0.006)); idle=0; if(!running||reduceM) draw(); });
+  cv.addEventListener('pointermove', function(e){ if(!drag) return; var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; yaw-=dx*0.009; vYaw=-dx*0.009*60; pitch=Math.max(-1.3,Math.min(1.3,pitch+dy*0.006)); idle=0; if(!running||reduceM) draw(); });
   ['pointerup','pointercancel'].forEach(function(n){ cv.addEventListener(n,function(){ drag=false; }); });
   var cy=Math.cos, sy=Math.sin;
   function draw(){
