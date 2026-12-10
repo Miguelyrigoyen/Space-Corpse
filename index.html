@@ -540,9 +540,14 @@ footer a { font-size:11px; letter-spacing:.15em; color:rgba(247,243,236,.5); tex
     var vRot=0, dragging=false, gx0=0, gy0=0;
     if(cfg.interactive){
       cv.style.cursor='grab';
-      cv.addEventListener('pointerdown', function(e){ dragging=true; gx0=e.clientX; gy0=e.clientY; vRot=0; cv.setPointerCapture(e.pointerId); cv.style.cursor='grabbing'; var h=document.getElementById('globe-hint'); if(h) h.classList.add('gone'); });
-      cv.addEventListener('pointermove', function(e){ if(!dragging) return; var dx=e.clientX-gx0, dy=e.clientY-gy0; gx0=e.clientX; gy0=e.clientY; rotY-=dx*0.006; vRot=Math.max(-2.5,Math.min(2.5,-dx*0.006*60)); tiltT=Math.max(0.05,Math.min(1.1,tiltT-dy*0.004)); });
-      ['pointerup','pointercancel'].forEach(function(n){ cv.addEventListener(n,function(){ dragging=false; cv.style.cursor='grab'; }); });
+      var pend=false, sx0=0, sy0=0, pid=0;
+  cv.addEventListener('pointerdown', function(e){ lx=e.clientX; ly=e.clientY; sx0=lx; sy0=ly; pid=e.pointerId; idle=0;
+    if(e.pointerType==='mouse'){ drag=true; vYaw=0; cv.setPointerCapture(pid); } else { pend=true; vYaw=0; } });
+  cv.addEventListener('pointermove', function(e){
+    if(pend){ var ax=Math.abs(e.clientX-sx0), ay=Math.abs(e.clientY-sy0); if(ax<7&&ay<7) return; pend=false; if(ax>ay*1.2){ drag=true; lx=e.clientX; ly=e.clientY; try{ cv.setPointerCapture(pid); }catch(_){} } else return; }
+    if(!drag) return; var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; var k=touch?0.007:0.009;
+    yaw-=dx*k; vYaw=Math.max(-3,Math.min(3,-dx*k*60)); if(!touch) pitch=Math.max(-1.3,Math.min(1.3,pitch+dy*0.006)); idle=0; if(!running||reduceM) draw(); });
+  ['pointerup','pointercancel'].forEach(function(n){ cv.addEventListener(n,function(){ dragging=false; cv.style.cursor='grab'; }); });
       cv.addEventListener('dblclick', function(){ tiltT=.42; });
     }
     function rot(p,ax,ay){ var x=p[0],y=p[1],z=p[2],cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax); var x1=x*cy+z*sy,z1=-x*sy+z*cy; return [x1,y*cx-z1*sx,y*sx+z1*cx]; }
@@ -653,7 +658,7 @@ footer a { font-size:11px; letter-spacing:.15em; color:rgba(247,243,236,.5); tex
     document.querySelectorAll('.cap-seg button').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-m')==='off'); }); idle=0; draw(); });
   cv.addEventListener('pointerdown', function(e){ drag=true; lx=e.clientX; ly=e.clientY; vYaw=0; idle=0; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', function(e){ if(!drag) return; var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; yaw-=dx*0.009; vYaw=Math.max(-3,Math.min(3,-dx*0.009*60)); pitch=Math.max(-1.3,Math.min(1.3,pitch+dy*0.006)); idle=0; if(!running||reduceM) draw(); });
-  ['pointerup','pointercancel'].forEach(function(n){ cv.addEventListener(n,function(){ drag=false; }); });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){ cv.addEventListener(n,function(){ drag=false; pend=false; }); });
 
   /* ---- software rasteriser with a depth buffer: no sorting artefacts, smooth per-pixel lighting ---- */
   var Lx=-0.35,Ly=-0.55,Lz=-0.75, ll=Math.sqrt(Lx*Lx+Ly*Ly+Lz*Lz); Lx/=ll; Ly/=ll; Lz/=ll;
