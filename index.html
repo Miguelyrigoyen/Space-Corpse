@@ -465,6 +465,7 @@ footer a { font-size:11px; letter-spacing:.15em; color:rgba(247,243,236,.5); tex
       <div><label for="email">Email</label><input id="email" type="email" name="email" required autocomplete="email" /></div>
       <div><label for="message">What is on your mind?</label><textarea id="message" name="message"></textarea></div>
       <div><button class="btn-primary dark" type="submit"><span>Send</span></button></div>
+      <p id="form-status" role="status" aria-live="polite" style="margin-top:18px;font-size:15px;line-height:1.6;color:var(--ink-mid)"></p>
     </form>
   </div>
   <div class="hours-col reveal reveal-delay-2">
@@ -524,6 +525,20 @@ footer a { font-size:11px; letter-spacing:.15em; color:rgba(247,243,236,.5); tex
       if(id==='#contact'){ var nm=document.getElementById('name'); if(nm) setTimeout(function(){ try{ nm.focus({preventScroll:true}); }catch(_){ nm.focus(); } }, 700); }
     });
   });
+
+  /* contact form: send in place and show a clear result */
+  (function(){
+    var f=document.querySelector('form[name="contact"]'); if(!f) return; var st=document.getElementById('form-status'), btn=f.querySelector('button[type=submit]');
+    f.addEventListener('submit', function(e){
+      e.preventDefault(); if(!f.checkValidity()){ f.reportValidity(); return; }
+      btn.disabled=true; st.style.color=''; st.textContent='Sending...';
+      var body=new URLSearchParams(new FormData(f)).toString();
+      fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:body})
+        .then(function(r){ if(!r.ok) throw new Error(r.status); f.reset(); st.style.color='#2f6b3a'; st.textContent='Thank you. Your message was sent, and I will write back personally.'; })
+        .catch(function(){ st.style.color='#a33'; st.textContent='Sorry, that did not go through. Please try again in a little while.'; })
+        .then(function(){ btn.disabled=false; });
+    });
+  })();
   /* reveal on scroll */
   var els=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
