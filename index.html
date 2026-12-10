@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Space Corps | A place among the stars</title>
-<meta name="description" content="Space Corps is developing an orbital memorial service, with a live tracker so families can find their loved one in the night sky." />
+<title>Space Corpse | A place among the stars</title>
+<meta name="description" content="Space Corpse is developing an orbital memorial service, with a live tracker so families can find their loved one in the night sky." />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#0a0a0a" />
-<meta property="og:title" content="Space Corps | A place among the stars" />
+<meta property="og:title" content="Space Corpse | A place among the stars" />
 <meta property="og:description" content="An orbital memorial service in development. Look up, and know where they are." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23c9a84c'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%230a0a0a'/%3E%3C/svg%3E" />
@@ -114,7 +114,7 @@ nav.scrolled .nav-book { background:var(--ink); color:var(--cream); } nav.scroll
 .split-media { position:relative; overflow:hidden; background:radial-gradient(800px 600px at 50% 50%, #18204f 0%, var(--black) 80%); min-height:520px; }
 .split-media::after { content:''; position:absolute; left:0; right:0; bottom:0; height:140px; background:linear-gradient(to bottom, rgba(10,10,10,0), #0a0a0a); pointer-events:none; }
 .split-media canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
-.split-content { background:var(--cream-dark); display:flex; align-items:center; padding:100px 80px; }
+.split-content { background:var(--cream-dark); display:flex; align-items:center; padding:160px 80px 200px; }
 .split-content-inner { max-width:500px; }
 .split-label { font-size:10px; font-weight:500; letter-spacing:.35em; text-transform:uppercase; color:var(--gold); margin-bottom:24px; }
 .split-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(52px,6vw,88px); line-height:.95; letter-spacing:.05em; margin-bottom:32px; }
@@ -167,7 +167,7 @@ nav.scrolled .nav-book { background:var(--ink); color:var(--cream); } nav.scroll
 
 
 /* capsule */
-.cap { position:relative; background:radial-gradient(1000px 700px at 35% 45%, #141c4a 0%, var(--black) 75%); color:var(--cream); padding:90px 0 70px; }
+.cap { position:relative; padding-bottom:150px !important; background:radial-gradient(1000px 700px at 35% 45%, #141c4a 0%, var(--black) 75%); color:var(--cream); padding:90px 0 70px; }
 .cap-grid { display:grid; grid-template-columns:1.5fr 1fr; align-items:center; gap:10px; min-height:82vh; }
 .cap-stage { position:relative; height:78vh; min-height:460px; }
 .cap-stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; touch-action:pan-y; }
@@ -188,6 +188,10 @@ nav.scrolled .nav-book { background:var(--ink); color:var(--cream); } nav.scroll
 .cap-seg button.on { background:var(--gold-light); color:var(--ink); }
 .cap-reset { justify-self:start; background:none; border:0; color:rgba(247,243,236,.6); font:inherit; font-size:10px; letter-spacing:.2em; text-transform:uppercase; cursor:pointer; text-decoration:underline; padding:0; }
 .cap-hint { font-size:10px; letter-spacing:.25em; text-transform:uppercase; color:rgba(247,243,236,.45); }
+.cap::after { content:''; position:absolute; left:0; right:0; bottom:0; height:180px; background:linear-gradient(to bottom, rgba(237,232,223,0), var(--cream-dark)); pointer-events:none; }
+.split-content { position:relative; }
+.split-content::after { content:''; position:absolute; left:0; right:0; bottom:0; height:200px; background:linear-gradient(to bottom, rgba(10,10,10,0), #0a0a0a); pointer-events:none; }
+.split-content::before { content:''; position:absolute; left:0; right:0; top:0; height:140px; background:linear-gradient(to bottom, #0a0a0a, rgba(10,10,10,0)); pointer-events:none; }
 .cap .wrap { padding:0 60px; }
 .globe-hint { position:absolute; right:60px; top:118px; z-index:3; font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:rgba(247,243,236,.7); display:flex; align-items:center; gap:12px; pointer-events:none; transition:opacity .6s; animation:fadeUp .8s var(--transition) 3s forwards; opacity:0; }
 .globe-hint::before { content:''; width:28px; height:1px; background:var(--gold-soft); }
@@ -304,12 +308,12 @@ footer a { font-size:11px; letter-spacing:.15em; color:rgba(247,243,236,.5); tex
 <div id="cursor"></div><div id="cursor-ring"></div><div id="noise"></div>
 
 <div id="loader" aria-hidden="true">
-  <div class="loader-name"><span style="--i:0">S</span><span style="--i:1">P</span><span style="--i:2">A</span><span style="--i:3">C</span><span style="--i:4">E</span><span style="--i:5">&nbsp;</span><span style="--i:6">C</span><span style="--i:7">O</span><span style="--i:8">R</span><span style="--i:9">P</span><span style="--i:10">S</span></div>
+  <div class="loader-name"><span style="--i:0">S</span><span style="--i:1">P</span><span style="--i:2">A</span><span style="--i:3">C</span><span style="--i:4">E</span><span style="--i:5">&nbsp;</span><span style="--i:6">C</span><span style="--i:7">O</span><span style="--i:8">R</span><span style="--i:9">P</span><span style="--i:10">S</span><span style="--i:11">E</span></div>
   <div class="loader-bar"></div>
 </div>
 
 <nav id="main-nav">
-  <a href="#top" class="nav-logo glitch" data-text="Space Corps">Space Corps</a>
+  <a href="#top" class="nav-logo glitch" data-text="Space Corpse">Space Corpse</a>
   <div class="nav-right">
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
@@ -345,10 +349,10 @@ footer a { font-size:11px; letter-spacing:.15em; color:rgba(247,243,236,.5); tex
   <div class="split-media reveal"><canvas id="orbit-about" aria-label="Illustration: a satellite crossing the night sky above a quiet hill, with a parent and child looking up" role="img"></canvas><div class="sky-cap">Illustration. A pass, as the tracker will show it.</div></div>
   <div class="split-content">
     <div class="split-content-inner reveal reveal-delay-2">
-      <p class="split-label">About Space Corps</p>
+      <p class="split-label">About Space Corpse</p>
       <h2 class="split-title">Built on care.<em>Looking up.</em></h2>
       <p class="split-body">Most memorials stay in one place. A grave, a shelf, a plaque. They ask you to go to them. We wanted to build one that goes with you: step outside, open the tracker on your phone, and know where they are tonight.</p>
-      <p class="split-body">I work in life insurance, so I have sat at a lot of kitchen tables where families work out what comes after. Space Corps started from that. A gentler, more personal option, planned with care.</p>
+      <p class="split-body">I work in life insurance, so I have sat at a lot of kitchen tables where families work out what comes after. Space Corpse started from that. A gentler, more personal option, planned with care.</p>
       <div class="sign">Miguel Yrigoyen<small>Founder</small></div>
       <a href="#contact" class="btn-primary dark"><span>Say hello</span></a>
     </div>
@@ -432,13 +436,13 @@ footer a { font-size:11px; letter-spacing:.15em; color:rgba(247,243,236,.5); tex
       <tr><td>Pricing</td><td>Not set</td></tr>
       <tr><td>Launches</td><td>None yet</td></tr>
     </tbody></table>
-    <p class="fine">Space Corps is in development and is not yet offering services. Nothing on this page is an offer, a price, or a guarantee.</p>
+    <p class="fine">Space Corpse is in development and is not yet offering services. Nothing on this page is an offer, a price, or a guarantee.</p>
   </div>
 </div>
 
 <footer>
-  <div class="footer-logo">Space Corps</div>
-  <p class="footer-copy">&copy; 2026 Space Corps &middot; space-corpse.com. In development. Nothing here is an offer or a guarantee.</p>
+  <div class="footer-logo">Space Corpse</div>
+  <p class="footer-copy">&copy; 2026 Space Corpse &middot; space-corpse.com. In development. Nothing here is an offer or a guarantee.</p>
   <a href="#contact">Say hello &rarr;</a>
   <button type="button" id="tminus" class="tminus" aria-live="polite" title="Mission control says: hold">T- <span class="tm-dig">--:--:--:--</span> <span class="tm-hold">HOLD</span></button>
 </footer>
