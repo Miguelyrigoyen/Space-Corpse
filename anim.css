@@ -1,0 +1,15 @@
+.an-l{animation:anL 6s ease-in-out infinite}.an-r{animation:anR 6s ease-in-out infinite}
+@keyframes anL{0%,100%{transform:translateX(-3px)}50%{transform:translateX(5px)}}@keyframes anR{0%,100%{transform:translateX(3px)}50%{transform:translateX(-5px)}}
+.an-glow{animation:anG 3s ease-in-out infinite}.an-glowS{animation:anG 3.4s ease-in-out infinite}
+@keyframes anG{0%,100%{opacity:.25}50%{opacity:1}}
+.an-sway{transform-box:fill-box;transform-origin:center;animation:anS 8s ease-in-out infinite}
+@keyframes anS{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.an-draw{stroke-dasharray:16;animation:anD 4s ease-in-out infinite}@keyframes anD{0%{stroke-dashoffset:16}50%,100%{stroke-dashoffset:0}}
+.an-rise{animation:anR2 4.5s ease-in-out infinite}@keyframes anR2{0%,100%{transform:translateY(2px)}50%{transform:translateY(-5px)}}
+.an-flame{animation:anF .5s ease-in-out infinite alternate}@keyframes anF{from{opacity:.4}to{opacity:1}}
+.an-stars circle{animation:anSt 3s linear infinite}.an-stars circle:nth-child(2){animation-delay:-.8s}.an-stars circle:nth-child(3){animation-delay:-1.6s}.an-stars circle:nth-child(4){animation-delay:-2.3s}
+@keyframes anSt{0%{transform:translateY(-8px);opacity:0}30%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+.an-spin{transform-box:fill-box;transform-origin:center;animation:anSp 40s linear infinite}@keyframes anSp{to{transform:rotate(360deg)}}
+.an-w1,.an-w2,.an-w3{animation:anW 3s ease-in-out infinite}.an-w2{animation-delay:.4s}.an-w3{animation-delay:.8s}
+@keyframes anW{0%,100%{opacity:.15}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){[class^="an-"],[class^="an-"] *{animation:none!important}}
